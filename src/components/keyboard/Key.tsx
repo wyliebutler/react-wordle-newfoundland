@@ -27,10 +27,13 @@ export const Key = ({
   const isHighContrast = getStoredIsHighContrastMode()
 
   const isEnter = value === 'ENTER'
+  const isSingleLetter = value.length === 1
 
   const classes = classnames(
-    'xxshort:h-8 xxshort:w-8 xxshort:text-xxs xshort:w-10 xshort:h-10 flex short:h-12 h-14 items-center justify-center rounded-lg mx-0.5 text-xs font-bold cursor-pointer select-none border-b-2 shadow-sm',
+    'xxshort:h-8 xxshort:w-8 xshort:w-10 xshort:h-10 flex short:h-12 h-14 items-center justify-center rounded-lg mx-0.5 leading-none cursor-pointer select-none border-b-2 shadow-sm',
     {
+      'text-xl font-extrabold short:text-lg xxshort:text-sm': isSingleLetter,
+      'text-sm font-bold xxshort:text-xs': !isSingleLetter,
       'transition ease-in-out': isRevealing,
       'bg-[#133c6e] hover:bg-[#1b4d89] active:bg-[#0b2545] text-amber-200 border-[#081a30] dark:bg-teal-600 dark:hover:bg-teal-500 dark:text-white dark:border-teal-800':
         !status && isEnter,
