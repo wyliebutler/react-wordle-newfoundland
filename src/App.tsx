@@ -13,6 +13,7 @@ import { Grid } from './components/grid/Grid'
 import { Keyboard } from './components/keyboard/Keyboard'
 import { DatePickerModal } from './components/modals/DatePickerModal'
 import { InfoModal } from './components/modals/InfoModal'
+import { InstallModal } from './components/modals/InstallModal'
 import { MigrateStatsModal } from './components/modals/MigrateStatsModal'
 import { SettingsModal } from './components/modals/SettingsModal'
 import { StatsModal } from './components/modals/StatsModal'
@@ -43,6 +44,12 @@ import {
   saveGameStateToLocalStorage,
   setStoredIsHighContrastMode,
 } from './lib/localStorage'
+import {
+  hasNativeInstallPrompt,
+  isRunningStandalone,
+  subscribePwaInstall,
+  triggerNativeInstallPrompt,
+} from './lib/pwaInstall'
 import { addStatsForCompletedGame, loadStats } from './lib/stats'
 import {
   findFirstUnusedReveal,
@@ -72,6 +79,10 @@ function App() {
   const [isDatePickerModalOpen, setIsDatePickerModalOpen] = useState(false)
   const [isMigrateStatsModalOpen, setIsMigrateStatsModalOpen] = useState(false)
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false)
+  const [isInstallModalOpen, setIsInstallModalOpen] = useState(false)
+  const [isStandaloneApp, setIsStandaloneApp] = useState(() =>
+    isRunningStandalone()
+  )
   const [currentRowClass, setCurrentRowClass] = useState('')
   const [isGameLost, setIsGameLost] = useState(false)
   const [isDarkMode, setIsDarkMode] = useState(
@@ -165,6 +176,23 @@ function App() {
 
   const clearCurrentRowClass = () => {
     setCurrentRowClass('')
+  }
+
+  useEffect(() => {
+    return subscribePwaInstall(() => {
+      setIsStandaloneApp(isRunningStandalone())
+    })
+  }, [])
+
+  const handleInstallClick = async () => {
+    if (hasNativeInstallPrompt()) {
+      const outcome = await triggerNativeInstallPrompt()
+      if (outcome === 'accepted') {
+        setIsStandaloneApp(true)
+      }
+      return
+    }
+    setIsInstallModalOpen(true)
   }
 
   useEffect(() => {
@@ -282,6 +310,8 @@ function App() {
           setIsStatsModalOpen={setIsStatsModalOpen}
           setIsDatePickerModalOpen={setIsDatePickerModalOpen}
           setIsSettingsModalOpen={setIsSettingsModalOpen}
+          showInstallButton={!isStandaloneApp}
+          onInstallClick={handleInstallClick}
         />
 
         {!isLatestGame && (
@@ -317,6 +347,10 @@ function App() {
           <InfoModal
             isOpen={isInfoModalOpen}
             handleClose={() => setIsInfoModalOpen(false)}
+          />
+          <InstallModal
+            isOpen={isInstallModalOpen}
+            handleClose={() => setIsInstallModalOpen(false)}
           />
           <StatsModal
             isOpen={isStatsModalOpen}

@@ -5,7 +5,18 @@ import ReactDOM from 'react-dom'
 
 import App from './App'
 import { AlertProvider } from './context/AlertContext'
+import { initPwaInstallCapture } from './lib/pwaInstall'
 import reportWebVitals from './reportWebVitals'
+
+initPwaInstallCapture()
+
+if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Ignore service worker registration errors in restricted contexts
+    })
+  })
+}
 
 ReactDOM.render(
   <React.StrictMode>
@@ -16,7 +27,4 @@ ReactDOM.render(
   document.getElementById('root')
 )
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals()

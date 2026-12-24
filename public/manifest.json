@@ -1,6 +1,8 @@
 {
+  "id": "/",
   "short_name": "NL Wordle",
   "name": "NL Wordle",
+  "description": "A daily Newfoundland & Labrador word puzzle",
   "icons": [
     {
       "src": "favicon.ico",
@@ -33,7 +35,8 @@
     }
   ],
   "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#0f172a"
+  "theme_color": "#0b2545",
+  "background_color": "#0b2545"
 }

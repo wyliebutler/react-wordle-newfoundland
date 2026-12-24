@@ -2,6 +2,7 @@ import {
   CalendarIcon,
   ChartBarIcon,
   CogIcon,
+  DownloadIcon,
   InformationCircleIcon,
 } from '@heroicons/react/outline'
 
@@ -13,6 +14,8 @@ type Props = {
   setIsStatsModalOpen: (value: boolean) => void
   setIsDatePickerModalOpen: (value: boolean) => void
   setIsSettingsModalOpen: (value: boolean) => void
+  showInstallButton?: boolean
+  onInstallClick?: () => void
 }
 
 export const Navbar = ({
@@ -20,12 +23,14 @@ export const Navbar = ({
   setIsStatsModalOpen,
   setIsDatePickerModalOpen,
   setIsSettingsModalOpen,
+  showInstallButton = false,
+  onInstallClick,
 }: Props) => {
   return (
     <header className="navbar shadow-md">
       <div className="bg-gradient-to-r from-[#0b2545] via-[#133c6e] to-[#0e355e] text-white">
-        <div className="navbar-content mx-auto max-w-5xl px-4 sm:px-6 short:h-auto">
-          <div className="flex items-center gap-2">
+        <div className="navbar-content mx-auto max-w-5xl px-3 sm:px-6 short:h-auto">
+          <div className="flex flex-1 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               aria-label="How to play"
@@ -44,9 +49,20 @@ export const Navbar = ({
                 <CalendarIcon className="h-5 w-5 sm:h-6 sm:w-6" />
               </button>
             )}
+            {showInstallButton && onInstallClick && (
+              <button
+                type="button"
+                aria-label="Install app"
+                onClick={onInstallClick}
+                className="inline-flex items-center gap-1 rounded-lg border border-amber-300/50 bg-amber-400/20 px-2 py-1 text-xs font-bold text-amber-200 shadow-sm transition hover:border-amber-300 hover:bg-amber-400/30 hover:text-white"
+              >
+                <DownloadIcon className="h-4 w-4 shrink-0 text-amber-300" />
+                <span>Install</span>
+              </button>
+            )}
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {/* Stylized NL Flag Emblem */}
             <svg
               aria-hidden="true"
@@ -86,7 +102,7 @@ export const Navbar = ({
             </div>
           </div>
 
-          <div className="right-icons items-center gap-2">
+          <div className="right-icons flex-1 items-center justify-end gap-1.5 sm:gap-2">
             <button
               type="button"
               aria-label="Statistics"
