@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import Div100vh from 'react-div-100vh'
 
 import { AlertContainer } from './components/alerts/AlertContainer'
+import { NlMapBackground } from './components/background/NlMapBackground'
 import { Grid } from './components/grid/Grid'
 import { Keyboard } from './components/keyboard/Keyboard'
 import { DatePickerModal } from './components/modals/DatePickerModal'
@@ -273,7 +274,8 @@ function App() {
 
   return (
     <Div100vh>
-      <div className="flex h-full flex-col">
+      <NlMapBackground />
+      <div className="relative flex h-full flex-col">
         <Navbar
           setIsInfoModalOpen={setIsInfoModalOpen}
           setIsStatsModalOpen={setIsStatsModalOpen}

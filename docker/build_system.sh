@@ -1,8 +1,7 @@
 #!/bin/sh
 
 # Strict shell settings.
-set -e pipefall;
-set -u pipefall;
+set -eu
 
 UID=1001
 GID=1001

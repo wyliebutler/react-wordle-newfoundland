@@ -17,4 +17,10 @@ describe('valid guesses', () => {
       })
     }
   })
+
+  test('words are strictly 5 lowercase letters a-z', () => {
+    VALID_GUESSES.forEach((w) => {
+      expect(w).toMatch(/^[a-z]{5}$/)
+    })
+  })
 })

@@ -1,8 +1,8 @@
 import { fail } from 'assert'
 
+import { VALID_GUESSES } from './validGuesses'
 import { WORDS } from './wordlist'
 
-// You may not want the list of solutions to be unique. In that case, disable this test
 describe('wordlist', () => {
   test('words are unique', () => {
     const uniqueWords = Array.from(new Set(WORDS))
@@ -17,5 +17,13 @@ describe('wordlist', () => {
         }
       })
     }
+  })
+
+  test('words are strictly 5 lowercase letters a-z and included in valid guesses', () => {
+    const validSet = new Set(VALID_GUESSES)
+    WORDS.forEach((w) => {
+      expect(w).toMatch(/^[a-z]{5}$/)
+      expect(validSet.has(w)).toBe(true)
+    })
   })
 })

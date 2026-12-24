@@ -1,78 +1,42 @@
-# React Wordle
+# NL Wordle
 
-![Docker Pulls](https://img.shields.io/docker/pulls/modem7/wordle)
-![Docker Image Size (tag)](https://img.shields.io/docker/image-size/modem7/wordle/latest)
-[![Build Status](https://drone.modem7.com/api/badges/modem7/react-wordle/status.svg)](https://drone.modem7.com/modem7/react-wordle)
-[![GitHub last commit](https://img.shields.io/github/last-commit/modem7/react-wordle)](react-wordle)
-![GitHub Workflow Status](https://img.shields.io/github/workflow/status/modem7/react-wordle/React%20app%20deployement?label=gh%20pages)
+A Newfoundland & Labrador edition of the daily 5-letter word puzzle, built with React, TypeScript, and Tailwind CSS.
 
-This is a clone project of the popular word guessing game we all know and love. Made using React, Typescript, and Tailwind.
+- **586 curated 5-letter answers** from the *Dictionary of Newfoundland English* (`drook`, `droke`, `pippy`, `tatie`, `ramey`, `kedgy`, `scoff`, `janny`, `mauzy`, `gurry`, `vamps`, and more).
+- **13,200+ valid 5-letter guesses**, so standard English starter words work alongside Newfoundland dialect words.
+- **Newfoundland flavour:** local win/toast expressions, post-game *Dictionary of Newfoundland English* word lookup, and a faded Newfoundland & Labrador map watermark in both light and dark modes.
 
-Modified by [modem7](https://github.com/modem7) for github-pages. 
+## Local Development
 
-[**Try it out!**](https://modem7.github.io/react-wordle/)
-
-# Breaking changes note
-This repo has now been merged with the old Worlde repo which had the old NYT container. 
-
-The reasoning for this is to lower maintenance across multiple repos and reduce build time. 
-
-There is also a [Github pages](https://modem7.github.io/react-wordle/) version of "latest".
-
-As such, there is a new configuration: 
-
-## Latest
-This is a new version of Wordle, created by [cwackerfuss](https://github.com/cwackerfuss/react-wordle), and as such, it will not match with the latest "Word of the day". 
-
-Please see the configuration below to set this up. 
-
-## Legacy
-This is the original Worlde, cloned from the orignal website, and shunted into an Nginx container. This is as close as you'll get to the NYT version, and it should be in line with the latest word of the day. 
-
-This will not be updated, except for security updates and Nginx updates.
-
-Please see the configuration below to set this up.
-
-# Configuration
-
-## Latest
-Note: Sharing feature requires this to be hosted via https as per [#331](https://github.com/cwackerfuss/react-wordle/issues/331#issuecomment-1073155476).
-
-```yaml
-version: "2.4"
-
-services:
-
-  wordle:
-    image: wyliebutler/nl-wordle
-    container_name: Wordle
-    ports:
-      - 7380:8080
+```bash
+npm ci
+npm start
 ```
 
-## Legacy
+Run tests and production build:
 
-```yaml
-version: "2.4"
-
-services:
-
-  wordle:
-    image: wyliebutler/nl-wordle
-    container_name: Wordle
-    ports:
-      - 7380:80
+```bash
+npm test -- --watchAll=false
+npm run build
 ```
 
-# Tags
-| Tag | Description |
-| :----: | --- |
-| latest | Latest version |
-| legacy | Legacy version |
+## Docker Deployment
 
-## Project Screenshot
+The multi-stage [Dockerfile](Dockerfile) builds the static bundle and serves it via an unprivileged Nginx container on port `8080`.
 
-![image](https://user-images.githubusercontent.com/4349962/158677511-50faa60b-26a1-4880-a580-b433389f03aa.png)
+```yaml
+services:
+  wordle:
+    image: wyliebutler/nl-wordle
+    build: .
+    container_name: nl-wordle
+    ports:
+      - "7380:8080"
+    restart: unless-stopped
+```
 
-## Original Project
-[Cwackerfuss/React-Wordle](https://github.com/cwackerfuss/react-wordle)
+> Note: Browser clipboard/Web Share API features require HTTPS (or `localhost`).
+
+## Credits
+
+Based on [cwackerfuss/react-wordle](https://github.com/cwackerfuss/react-wordle) and container packaging by [modem7/react-wordle](https://github.com/modem7/react-wordle).

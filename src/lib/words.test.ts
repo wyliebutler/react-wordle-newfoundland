@@ -1,3 +1,4 @@
+import { WORDS } from '../constants/wordlist'
 import {
   getIndex,
   getLastGameDate,
@@ -72,8 +73,9 @@ describe('solutionIndex', () => {
 
   test('word of the day', () => {
     expect(() => getWordOfDay(-1)).toThrowError('Invalid index')
-    expect(getWordOfDay(0)).toEqual('WHICH')
-    expect(getWordOfDay(1)).toEqual('THERE')
-    expect(getWordOfDay(255)).toEqual('SHEEP')
+    expect(getWordOfDay(0)).toEqual('ELSON')
+    expect(getWordOfDay(1)).toEqual('DROOK')
+    expect(getWordOfDay(140)).toEqual('GURRY')
+    expect(getWordOfDay(WORDS.length)).toEqual(getWordOfDay(0))
   })
 })
