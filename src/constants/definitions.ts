@@ -1106,8 +1106,8 @@ export const WORD_DEFINITIONS: Record<string, WordDefinition> = {
   },
   chime: {
     definition:
-      '(musical instruments) A musical instrument producing a sound when struck, similar to a bell (e.g. a tubular metal bar) or actually a bell. Often used in the plural to refer to the set: the chimes.',
-    isRegional: false,
+      'In outport cooperage, the rim formed by barrel staves projecting beyond the barrel head (chimbe) — or a ringing bell chime.',
+    isRegional: true,
   },
   thief: { definition: 'One who carries out a theft.', isRegional: false },
   thick: {
@@ -2437,8 +2437,8 @@ export const WORD_DEFINITIONS: Record<string, WordDefinition> = {
   },
   pinch: {
     definition:
-      "To squeeze a small amount of a person's skin and flesh, making it hurt.",
-    isRegional: false,
+      'In Newfoundland road and woods speech, a steep hill or short upgrade on a country path — or to squeeze tightly.',
+    isRegional: true,
   },
   gilly: {
     definition:
@@ -2462,8 +2462,9 @@ export const WORD_DEFINITIONS: Record<string, WordDefinition> = {
     isRegional: true,
   },
   prior: {
-    definition: 'Coming before in order or time; earlier, former, previous.',
-    isRegional: false,
+    definition:
+      'In the NL fishery, a tall wooden pole-buoy moored taut so it stands upright out of the water to mark a net or trawl from afar.',
+    isRegional: true,
   },
   codge: {
     definition:
@@ -2520,8 +2521,8 @@ export const WORD_DEFINITIONS: Record<string, WordDefinition> = {
   },
   bully: {
     definition:
-      'A person who is intentionally physically or emotionally cruel to others, especially to those whom they perceive as being vulnerable or of less power or privilege.',
-    isRegional: false,
+      'In traditional Newfoundland usage, a large two-masted decked fishing boat rigged with gaff sails ("bully boat") — or a blusterer.',
+    isRegional: true,
   },
   brook: {
     definition:
@@ -2538,7 +2539,11 @@ export const WORD_DEFINITIONS: Record<string, WordDefinition> = {
       'Old Newfoundland dialect word for rum or whisky (originally borrowed from a 19th-century herbal tonic show).',
     isRegional: true,
   },
-  offer: { definition: 'A proposal that has been made.', isRegional: false },
+  offer: {
+    definition:
+      'Offshore or seaward ("the offer ground" — distant outer fishing ledges); or an attempt ("making an offer at building a punt").',
+    isRegional: true,
+  },
   guess: {
     definition:
       'To reach a partly (or totally) unconfirmed conclusion; to engage in conjecture; to speculate.',

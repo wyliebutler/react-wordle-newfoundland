@@ -39,6 +39,7 @@ type Props = {
   isDarkMode: boolean
   isHighContrastMode: boolean
   numberOfGuessesMade: number
+  onOpenDictionary?: (word: string) => void
 }
 
 export const StatsModal = ({
@@ -57,6 +58,7 @@ export const StatsModal = ({
   isDarkMode,
   isHighContrastMode,
   numberOfGuessesMade,
+  onOpenDictionary,
 }: Props) => {
   if (gameStats.totalGames <= 0) {
     return (
@@ -66,7 +68,12 @@ export const StatsModal = ({
         handleClose={handleClose}
       >
         <StatBar gameStats={gameStats} />
-        {(isGameLost || isGameWon) && <WordDefinitionCard word={solution} />}
+        {(isGameLost || isGameWon) && (
+          <WordDefinitionCard
+            word={solution}
+            onOpenDictionary={onOpenDictionary}
+          />
+        )}
         {ENABLE_MIGRATE_STATS && (
           <MigrationIntro handleMigrateStatsButton={handleMigrateStatsButton} />
         )}
@@ -91,7 +98,10 @@ export const StatsModal = ({
       />
       {(isGameLost || isGameWon) && (
         <>
-          <WordDefinitionCard word={solution} />
+          <WordDefinitionCard
+            word={solution}
+            onOpenDictionary={onOpenDictionary}
+          />
           <div className="mt-4 columns-2 items-center items-stretch justify-center text-center dark:text-white sm:mt-5">
             <div className="inline-block w-full text-left">
               {(!ENABLE_ARCHIVED_GAMES || isLatestGame) && (

@@ -8,6 +8,10 @@ import Div100vh from 'react-div-100vh'
 
 import { AlertContainer } from './components/alerts/AlertContainer'
 import { NlMapBackground } from './components/background/NlMapBackground'
+import {
+  DictionaryTab,
+  NlDictionaryView,
+} from './components/dictionary/NlDictionaryView'
 import { WordDefinitionCard } from './components/dictionary/WordDefinitionCard'
 import { Grid } from './components/grid/Grid'
 import { Keyboard } from './components/keyboard/Keyboard'
@@ -63,6 +67,28 @@ import {
   unicodeLength,
 } from './lib/words'
 
+function parseDictionaryRoute(): {
+  isOpen: boolean
+  query: string
+  tab: DictionaryTab
+} {
+  if (typeof window === 'undefined') {
+    return { isOpen: false, query: '', tab: 'words' }
+  }
+  const path = window.location.pathname.replace(/\/+$/, '')
+  const params = new URLSearchParams(window.location.search)
+  const dictParam = params.get('dictionary')
+  const isDictPath = path.endsWith('/dictionary') || params.has('dictionary')
+  const rawTab = params.get('tab')
+  const tab: DictionaryTab =
+    rawTab === 'proverbs' || rawTab === 'weather' || rawTab === 'customs'
+      ? rawTab
+      : 'words'
+  const query =
+    params.get('q') || (dictParam && dictParam !== '1' ? dictParam : '') || ''
+  return { isOpen: isDictPath, query, tab }
+}
+
 function App() {
   const isLatestGame = getIsLatestGame()
   const gameDate = getGameDate()
@@ -80,6 +106,7 @@ function App() {
   const [isMigrateStatsModalOpen, setIsMigrateStatsModalOpen] = useState(false)
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false)
   const [isInstallModalOpen, setIsInstallModalOpen] = useState(false)
+  const [dictRoute, setDictRoute] = useState(() => parseDictionaryRoute())
   const [isStandaloneApp, setIsStandaloneApp] = useState(() =>
     isRunningStandalone()
   )
@@ -123,14 +150,37 @@ function App() {
   )
 
   useEffect(() => {
-    // if no game state on load,
+    // if no game state on load (and not opening the dictionary route directly),
     // show the user the how-to info modal
-    if (!loadGameStateFromLocalStorage(true)) {
+    if (!dictRoute.isOpen && !loadGameStateFromLocalStorage(true)) {
       setTimeout(() => {
         setIsInfoModalOpen(true)
       }, WELCOME_INFO_MODAL_MS)
     }
-  })
+  }, [dictRoute.isOpen])
+
+  useEffect(() => {
+    const onPopState = () => {
+      setDictRoute(parseDictionaryRoute())
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  const openDictionary = (wordQuery = '') => {
+    setIsStatsModalOpen(false)
+    setIsInfoModalOpen(false)
+    const nextUrl = wordQuery
+      ? `/dictionary?q=${encodeURIComponent(wordQuery)}`
+      : '/dictionary'
+    window.history.pushState(null, '', nextUrl)
+    setDictRoute({ isOpen: true, query: wordQuery, tab: 'words' })
+  }
+
+  const closeDictionary = () => {
+    window.history.pushState(null, '', '/')
+    setDictRoute({ isOpen: false, query: '', tab: 'words' })
+  }
 
   useEffect(() => {
     DISCOURAGE_INAPP_BROWSERS &&
@@ -301,6 +351,30 @@ function App() {
     }
   }
 
+  if (dictRoute.isOpen) {
+    return (
+      <div className="relative min-h-screen">
+        <NlMapBackground />
+        <NlDictionaryView
+          initialQuery={dictRoute.query}
+          initialTab={dictRoute.tab}
+          todaySolution={solution}
+          isPuzzleComplete={isGameWon || isGameLost}
+          onBackToGame={closeDictionary}
+          onCopyShareLink={(url) => {
+            if (navigator.clipboard) {
+              navigator.clipboard
+                .writeText(url)
+                .then(() => showSuccessAlert('Dictionary link copied!'))
+                .catch(() => showErrorAlert(SHARE_FAILURE_TEXT))
+            }
+          }}
+        />
+        <AlertContainer />
+      </div>
+    )
+  }
+
   return (
     <Div100vh>
       <NlMapBackground />
@@ -312,6 +386,7 @@ function App() {
           setIsSettingsModalOpen={setIsSettingsModalOpen}
           showInstallButton={!isStandaloneApp}
           onInstallClick={handleInstallClick}
+          onOpenDictionary={() => openDictionary('')}
         />
 
         {!isLatestGame && (
@@ -334,7 +409,11 @@ function App() {
             />
           </div>
           {(isGameWon || isGameLost) && !isRevealing && (
-            <WordDefinitionCard word={solution} compact={true} />
+            <WordDefinitionCard
+              word={solution}
+              compact={true}
+              onOpenDictionary={openDictionary}
+            />
           )}
           <Keyboard
             onChar={onChar}
@@ -375,6 +454,7 @@ function App() {
             isDarkMode={isDarkMode}
             isHighContrastMode={isHighContrastMode}
             numberOfGuessesMade={guesses.length}
+            onOpenDictionary={openDictionary}
           />
           <DatePickerModal
             isOpen={isDatePickerModalOpen}

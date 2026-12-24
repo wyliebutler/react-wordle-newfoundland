@@ -1,4 +1,5 @@
 import {
+  BookOpenIcon,
   CalendarIcon,
   ChartBarIcon,
   CogIcon,
@@ -16,6 +17,7 @@ type Props = {
   setIsSettingsModalOpen: (value: boolean) => void
   showInstallButton?: boolean
   onInstallClick?: () => void
+  onOpenDictionary?: () => void
 }
 
 export const Navbar = ({
@@ -25,6 +27,7 @@ export const Navbar = ({
   setIsSettingsModalOpen,
   showInstallButton = false,
   onInstallClick,
+  onOpenDictionary,
 }: Props) => {
   return (
     <header className="navbar shadow-md">
@@ -57,7 +60,7 @@ export const Navbar = ({
                 className="inline-flex items-center gap-1 rounded-lg border border-amber-300/50 bg-amber-400/20 px-2 py-1 text-xs font-bold text-amber-200 shadow-sm transition hover:border-amber-300 hover:bg-amber-400/30 hover:text-white"
               >
                 <DownloadIcon className="h-4 w-4 shrink-0 text-amber-300" />
-                <span>Install</span>
+                <span className="xs:inline hidden sm:inline">Install</span>
               </button>
             )}
           </div>
@@ -103,6 +106,26 @@ export const Navbar = ({
           </div>
 
           <div className="right-icons flex-1 items-center justify-end gap-1.5 sm:gap-2">
+            <a
+              href="/dictionary"
+              aria-label="Open Newfoundland Dictionary"
+              onClick={(e) => {
+                if (
+                  onOpenDictionary &&
+                  !e.ctrlKey &&
+                  !e.metaKey &&
+                  !e.shiftKey &&
+                  e.button === 0
+                ) {
+                  e.preventDefault()
+                  onOpenDictionary()
+                }
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-sky-300/40 bg-white/10 px-2 py-1 text-xs font-bold text-sky-100 shadow-sm transition hover:border-amber-300 hover:bg-amber-400/20 hover:text-amber-200"
+            >
+              <BookOpenIcon className="h-4 w-4 shrink-0 text-amber-300" />
+              <span className="hidden sm:inline">Dictionary</span>
+            </a>
             <button
               type="button"
               aria-label="Statistics"
