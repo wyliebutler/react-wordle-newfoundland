@@ -8,6 +8,7 @@ import Div100vh from 'react-div-100vh'
 
 import { AlertContainer } from './components/alerts/AlertContainer'
 import { NlMapBackground } from './components/background/NlMapBackground'
+import { WordDefinitionCard } from './components/dictionary/WordDefinitionCard'
 import { Grid } from './components/grid/Grid'
 import { Keyboard } from './components/keyboard/Keyboard'
 import { DatePickerModal } from './components/modals/DatePickerModal'
@@ -292,8 +293,8 @@ function App() {
           </div>
         )}
 
-        <div className="mx-auto flex w-full grow flex-col px-1 pt-2 pb-8 sm:px-6 md:max-w-7xl lg:px-8 short:pb-2 short:pt-2">
-          <div className="flex grow flex-col justify-center pb-6 short:pb-2">
+        <div className="mx-auto flex w-full grow flex-col px-1 pt-2 pb-6 sm:px-6 md:max-w-7xl lg:px-8 short:pb-2 short:pt-2">
+          <div className="flex grow flex-col justify-center pb-3 short:pb-2">
             <Grid
               solution={solution}
               guesses={guesses}
@@ -302,6 +303,9 @@ function App() {
               currentRowClassName={currentRowClass}
             />
           </div>
+          {(isGameWon || isGameLost) && !isRevealing && (
+            <WordDefinitionCard word={solution} compact={true} />
+          )}
           <Keyboard
             onChar={onChar}
             onDelete={onDelete}

@@ -1,3 +1,12 @@
+html {
+  background: linear-gradient(160deg, #dbeafe 0%, #eff6ff 48%, #fef3c7 100%);
+  min-height: 100%;
+}
+
 html.dark {
-  background-color: rgb(15, 23, 42);
+  background: linear-gradient(160deg, #061527 0%, #0b2545 52%, #123152 100%);
+}
+
+body {
+  background: transparent;
 }

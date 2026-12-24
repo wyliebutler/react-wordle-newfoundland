@@ -26,20 +26,25 @@ export const Key = ({
   const keyDelayMs = REVEAL_TIME_MS * solution.length
   const isHighContrast = getStoredIsHighContrastMode()
 
+  const isEnter = value === 'ENTER'
+
   const classes = classnames(
-    'xxshort:h-8 xxshort:w-8 xxshort:text-xxs xshort:w-10 xshort:h-10 flex short:h-12 h-14 items-center justify-center rounded mx-0.5 text-xs font-bold cursor-pointer select-none dark:text-white',
+    'xxshort:h-8 xxshort:w-8 xxshort:text-xxs xshort:w-10 xshort:h-10 flex short:h-12 h-14 items-center justify-center rounded-lg mx-0.5 text-xs font-bold cursor-pointer select-none border-b-2 shadow-sm',
     {
       'transition ease-in-out': isRevealing,
-      'bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 active:bg-slate-400':
-        !status,
-      'bg-slate-400 dark:bg-slate-800 text-white': status === 'absent',
-      'bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white':
+      'bg-[#133c6e] hover:bg-[#1b4d89] active:bg-[#0b2545] text-amber-200 border-[#081a30] dark:bg-teal-600 dark:hover:bg-teal-500 dark:text-white dark:border-teal-800':
+        !status && isEnter,
+      'bg-white/90 hover:bg-sky-50 active:bg-sky-100 text-slate-800 border-sky-300/90 dark:bg-[#173657] dark:hover:bg-[#1f466f] dark:active:bg-[#122b46] dark:text-sky-50 dark:border-[#0c1f35]':
+        !status && !isEnter,
+      'bg-slate-500 dark:bg-slate-800/95 text-white border-slate-600 dark:border-slate-900':
+        status === 'absent',
+      'bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white border-orange-700':
         status === 'correct' && isHighContrast,
-      'bg-cyan-500 hover:bg-cyan-600 active:bg-cyan-700 text-white':
+      'bg-cyan-500 hover:bg-cyan-600 active:bg-cyan-700 text-white border-cyan-700':
         status === 'present' && isHighContrast,
-      'bg-green-500 hover:bg-green-600 active:bg-green-700 text-white':
+      'bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white border-emerald-800':
         status === 'correct' && !isHighContrast,
-      'bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700 text-white':
+      'bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white border-amber-700':
         status === 'present' && !isHighContrast,
     }
   )

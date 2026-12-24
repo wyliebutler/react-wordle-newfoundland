@@ -6,23 +6,23 @@
   --animation-speed: 1000ms;
   --animation-speed-fast: 250ms;
   --default-cell-bg-color: theme('colors.white');
-  --default-cell-border-color: theme('colors.black');
-  --default-cell-text-color: theme('colors.black');
-  --absent-cell-bg-color: theme('colors.slate.400');
-  --correct-cell-bg-color: theme('colors.green.400');
-  --present-cell-bg-color: theme('colors.yellow.400');
+  --default-cell-border-color: #133c6e;
+  --default-cell-text-color: theme('colors.slate.900');
+  --absent-cell-bg-color: theme('colors.slate.500');
+  --correct-cell-bg-color: theme('colors.emerald.600');
+  --present-cell-bg-color: theme('colors.amber.500');
 }
 
 .dark {
-  --default-cell-bg-color: theme('colors.slate.900');
-  --default-cell-border-color: theme('colors.white');
+  --default-cell-bg-color: theme('colors.slate.800');
+  --default-cell-border-color: theme('colors.amber.300');
   --default-cell-text-color: theme('colors.white');
   --absent-cell-bg-color: theme('colors.slate.700');
 }
 
 .high-contrast {
-  --correct-cell-bg-color: theme('colors.orange.400');
-  --present-cell-bg-color: theme('colors.cyan.400');
+  --correct-cell-bg-color: theme('colors.orange.500');
+  --present-cell-bg-color: theme('colors.cyan.500');
 }
 
 .cell-fill-animation {
@@ -67,12 +67,12 @@ svg.cursor-pointer:hover {
 }
 
 .navbar {
-  margin-bottom: 2%;
+  margin-bottom: 1%;
 }
 
 .navbar-content {
   display: flex;
-  height: 3rem;
+  height: 3.5rem;
   align-items: center;
   justify-content: space-between;
 }
@@ -83,13 +83,47 @@ svg.cursor-pointer:hover {
 
 .nl-map-watermark {
   z-index: 0;
-  padding: 3.5rem 1rem 10.5rem;
+  padding: 4rem 1rem 10.5rem;
 }
 
 .nl-map-svg {
-  width: min(92vw, 640px);
+  width: min(92vw, 650px);
   height: 100%;
   max-height: 760px;
+}
+
+.nl-compass {
+  color: #1e3a8a;
+}
+
+.dark .nl-compass {
+  color: #7dd3fc;
+}
+
+.nl-map-labrador {
+  fill-opacity: 0.22;
+  stroke: #0f766e;
+  stroke-width: 2.2;
+  stroke-opacity: 0.55;
+}
+
+.dark .nl-map-labrador {
+  fill-opacity: 0.26;
+  stroke: #2dd4bf;
+  stroke-opacity: 0.58;
+}
+
+.nl-map-island {
+  fill-opacity: 0.24;
+  stroke: #b45309;
+  stroke-width: 2.3;
+  stroke-opacity: 0.6;
+}
+
+.dark .nl-map-island {
+  fill-opacity: 0.28;
+  stroke: #fbbf24;
+  stroke-opacity: 0.65;
 }
 
 @keyframes revealAbsentCharCell {

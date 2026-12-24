@@ -1,9 +1,4 @@
-import {
-  BookOpenIcon,
-  ClockIcon,
-  ExternalLinkIcon,
-  ShareIcon,
-} from '@heroicons/react/outline'
+import { ClockIcon, ShareIcon } from '@heroicons/react/outline'
 import { format } from 'date-fns'
 import Countdown from 'react-countdown'
 
@@ -14,16 +9,15 @@ import {
 } from '../../constants/settings'
 import {
   ARCHIVE_GAMEDATE_TEXT,
-  DICTIONARY_LOOKUP_TEXT,
   GUESS_DISTRIBUTION_TEXT,
   NEW_WORD_TEXT,
   SHARE_TEXT,
   STATISTICS_TITLE,
-  TODAY_WORD_TEXT,
 } from '../../constants/strings'
 import { GameStats } from '../../lib/localStorage'
 import { shareStatus } from '../../lib/share'
 import { solutionGameDate, tomorrow } from '../../lib/words'
+import { WordDefinitionCard } from '../dictionary/WordDefinitionCard'
 import { Histogram } from '../stats/Histogram'
 import { MigrationIntro } from '../stats/MigrationIntro'
 import { StatBar } from '../stats/StatBar'
@@ -72,6 +66,7 @@ export const StatsModal = ({
         handleClose={handleClose}
       >
         <StatBar gameStats={gameStats} />
+        {(isGameLost || isGameWon) && <WordDefinitionCard word={solution} />}
         {ENABLE_MIGRATE_STATS && (
           <MigrationIntro handleMigrateStatsButton={handleMigrateStatsButton} />
         )}
@@ -96,26 +91,7 @@ export const StatsModal = ({
       />
       {(isGameLost || isGameWon) && (
         <>
-          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-center dark:border-slate-700 dark:bg-slate-800/70">
-            <p className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
-              {TODAY_WORD_TEXT}
-            </p>
-            <p className="mt-0.5 text-lg font-bold tracking-widest text-gray-900 dark:text-white">
-              {solution}
-            </p>
-            <a
-              href={`https://www.google.com/search?q=${encodeURIComponent(
-                `"Dictionary of Newfoundland English" "${solution.toLowerCase()}"`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1 inline-flex items-center text-xs font-medium text-indigo-600 hover:text-indigo-500 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300"
-            >
-              <BookOpenIcon className="mr-1 h-4 w-4" />
-              {DICTIONARY_LOOKUP_TEXT}
-              <ExternalLinkIcon className="ml-1 h-3.5 w-3.5" />
-            </a>
-          </div>
+          <WordDefinitionCard word={solution} />
           <div className="mt-4 columns-2 items-center items-stretch justify-center text-center dark:text-white sm:mt-5">
             <div className="inline-block w-full text-left">
               {(!ENABLE_ARCHIVED_GAMES || isLatestGame) && (
@@ -144,7 +120,7 @@ export const StatsModal = ({
             <div>
               <button
                 type="button"
-                className="mt-2 inline-flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:text-base"
+                className="mt-2 inline-flex w-full items-center justify-center rounded-lg border border-transparent bg-gradient-to-r from-[#0b2545] to-[#1b4d89] px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md transition hover:from-[#133c6e] hover:to-[#2563eb] focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 dark:from-teal-600 dark:to-sky-600 dark:hover:from-teal-500 dark:hover:to-sky-500 sm:text-base"
                 onClick={() => {
                   shareStatus(
                     solution,

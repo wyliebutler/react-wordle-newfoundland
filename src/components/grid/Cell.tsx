@@ -25,20 +25,21 @@ export const Cell = ({
   const isHighContrast = getStoredIsHighContrastMode()
 
   const classes = classnames(
-    'xxshort:w-11 xxshort:h-11 short:text-2xl short:w-12 short:h-12 w-14 h-14 border-solid border-2 flex items-center justify-center mx-0.5 text-4xl font-bold rounded dark:text-white',
+    'xxshort:w-11 xxshort:h-11 short:text-2xl short:w-12 short:h-12 w-14 h-14 border-solid border-2 flex items-center justify-center mx-0.5 text-4xl font-extrabold rounded-lg transition-shadow dark:text-white',
     {
-      'bg-white/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-600':
+      'bg-white/75 dark:bg-slate-900/70 border-sky-300/90 dark:border-sky-400/40 text-slate-900 shadow-sm':
         !status,
-      'border-black dark:border-slate-100': value && !status,
-      'absent shadowed bg-slate-400 dark:bg-slate-700 text-white border-slate-400 dark:border-slate-700':
+      'border-[#133c6e] dark:border-amber-300 bg-white/95 dark:bg-slate-800/90 shadow-md':
+        value && !status,
+      'absent shadowed bg-slate-500 dark:bg-slate-700/95 text-white border-slate-600 dark:border-slate-600 shadow':
         status === 'absent',
-      'correct shadowed bg-orange-500 text-white border-orange-500':
+      'correct shadowed bg-orange-500 text-white border-orange-600 shadow':
         status === 'correct' && isHighContrast,
-      'present shadowed bg-cyan-500 text-white border-cyan-500':
+      'present shadowed bg-cyan-500 text-white border-cyan-600 shadow':
         status === 'present' && isHighContrast,
-      'correct shadowed bg-green-500 text-white border-green-500':
+      'correct shadowed bg-emerald-600 text-white border-emerald-700 shadow':
         status === 'correct' && !isHighContrast,
-      'present shadowed bg-yellow-500 text-white border-yellow-500':
+      'present shadowed bg-amber-500 text-white border-amber-600 shadow':
         status === 'present' && !isHighContrast,
       'cell-fill-animation': isFilled,
       'cell-reveal': shouldReveal,
