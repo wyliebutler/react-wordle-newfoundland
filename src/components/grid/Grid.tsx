@@ -8,6 +8,7 @@ type Props = {
   guesses: string[]
   currentGuess: string
   isRevealing?: boolean
+  isWinningBounce?: boolean
   currentRowClassName: string
 }
 
@@ -16,6 +17,7 @@ export const Grid = ({
   guesses,
   currentGuess,
   isRevealing,
+  isWinningBounce,
   currentRowClassName,
 }: Props) => {
   const empties =
@@ -31,6 +33,9 @@ export const Grid = ({
           solution={solution}
           guess={guess}
           isRevealing={isRevealing && guesses.length - 1 === i}
+          isWinningBounce={
+            isWinningBounce && guesses.length - 1 === i && guess === solution
+          }
         />
       ))}
       {guesses.length < MAX_CHALLENGES && (

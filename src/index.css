@@ -53,6 +53,11 @@
   animation-fill-mode: backwards;
 }
 
+.cell-win-bounce {
+  animation: winTileBounce 0.58s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-fill-mode: both;
+}
+
 svg.cursor-pointer {
   transition: all var(--animation-speed-fast);
 }
@@ -210,6 +215,21 @@ svg.cursor-pointer:hover {
 
   100% {
     transform: scale(1);
+  }
+}
+
+@keyframes winTileBounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-14px) scale(1.1);
+  }
+  72% {
+    transform: translateY(2px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
   }
 }
 

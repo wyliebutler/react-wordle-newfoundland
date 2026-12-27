@@ -9,6 +9,7 @@ type Props = {
   status?: CharStatus
   isRevealing?: boolean
   isCompleted?: boolean
+  isWinningBounce?: boolean
   position?: number
 }
 
@@ -17,11 +18,15 @@ export const Cell = ({
   status,
   isRevealing,
   isCompleted,
+  isWinningBounce,
   position = 0,
 }: Props) => {
   const isFilled = value && !isCompleted
   const shouldReveal = isRevealing && isCompleted
-  const animationDelay = `${position * REVEAL_TIME_MS}ms`
+  const shouldBounce = !shouldReveal && isWinningBounce && isCompleted
+  const animationDelay = shouldBounce
+    ? `${position * 75}ms`
+    : `${position * REVEAL_TIME_MS}ms`
   const isHighContrast = getStoredIsHighContrastMode()
 
   const classes = classnames(
@@ -43,6 +48,7 @@ export const Cell = ({
         status === 'present' && !isHighContrast,
       'cell-fill-animation': isFilled,
       'cell-reveal': shouldReveal,
+      'cell-win-bounce': shouldBounce,
     }
   )
 

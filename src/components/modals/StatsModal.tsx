@@ -17,6 +17,11 @@ import {
 import { GameStats } from '../../lib/localStorage'
 import { shareStatus } from '../../lib/share'
 import { solutionGameDate, tomorrow } from '../../lib/words'
+import {
+  CodFishIcon,
+  MooseIcon,
+  SnowCrabIcon,
+} from '../celebration/NlWinCelebration'
 import { WordDefinitionCard } from '../dictionary/WordDefinitionCard'
 import { Histogram } from '../stats/Histogram'
 import { MigrationIntro } from '../stats/MigrationIntro'
@@ -40,6 +45,7 @@ type Props = {
   isHighContrastMode: boolean
   numberOfGuessesMade: number
   onOpenDictionary?: (word: string) => void
+  onReplayCelebration?: () => void
 }
 
 export const StatsModal = ({
@@ -59,7 +65,28 @@ export const StatsModal = ({
   isHighContrastMode,
   numberOfGuessesMade,
   onOpenDictionary,
+  onReplayCelebration,
 }: Props) => {
+  const replayButton =
+    isGameWon && onReplayCelebration ? (
+      <button
+        type="button"
+        onClick={onReplayCelebration}
+        className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/80 bg-gradient-to-r from-amber-100/90 via-sky-50 to-rose-100/90 px-3.5 py-2 text-xs font-extrabold tracking-wide text-[#0b2545] shadow-sm transition hover:scale-[1.01] hover:border-amber-400 hover:shadow dark:border-amber-400/40 dark:from-slate-700 dark:via-slate-800 dark:to-slate-700 dark:text-amber-200 sm:text-sm"
+      >
+        <span className="inline-block h-4 w-7 shrink-0">
+          <CodFishIcon />
+        </span>
+        <span className="inline-block h-5 w-6 shrink-0">
+          <SnowCrabIcon />
+        </span>
+        <span>Release the Cod, Crab &amp; Moose!</span>
+        <span className="inline-block h-5 w-6 shrink-0">
+          <MooseIcon />
+        </span>
+      </button>
+    ) : null
+
   if (gameStats.totalGames <= 0) {
     return (
       <BaseModal
@@ -68,6 +95,7 @@ export const StatsModal = ({
         handleClose={handleClose}
       >
         <StatBar gameStats={gameStats} />
+        {replayButton}
         {(isGameLost || isGameWon) && (
           <WordDefinitionCard
             word={solution}
@@ -98,6 +126,7 @@ export const StatsModal = ({
       />
       {(isGameLost || isGameWon) && (
         <>
+          {replayButton}
           <WordDefinitionCard
             word={solution}
             onOpenDictionary={onOpenDictionary}

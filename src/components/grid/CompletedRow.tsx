@@ -6,9 +6,15 @@ type Props = {
   solution: string
   guess: string
   isRevealing?: boolean
+  isWinningBounce?: boolean
 }
 
-export const CompletedRow = ({ solution, guess, isRevealing }: Props) => {
+export const CompletedRow = ({
+  solution,
+  guess,
+  isRevealing,
+  isWinningBounce,
+}: Props) => {
   const statuses = getGuessStatuses(solution, guess)
   const splitGuess = unicodeSplit(guess)
 
@@ -21,6 +27,7 @@ export const CompletedRow = ({ solution, guess, isRevealing }: Props) => {
           status={statuses[i]}
           position={i}
           isRevealing={isRevealing}
+          isWinningBounce={isWinningBounce}
           isCompleted
         />
       ))}

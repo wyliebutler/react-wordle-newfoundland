@@ -65,3 +65,51 @@ export const triggerNativeInstallPrompt = async (): Promise<
   const { outcome } = await promptEvent.userChoice
   return outcome
 }
+
+const withTimeout = <T>(promise: Promise<T>, ms: number): Promise<T | void> =>
+  Promise.race([
+    promise,
+    new Promise<void>((resolve) => {
+      setTimeout(resolve, ms)
+    }),
+  ])
+
+/**
+ * Flushes service worker & Cache Storage entries (with short timeouts so offline
+ * or spotty connections never hang) and reloads the page to pick up new deploys.
+ */
+export const refreshPwaApp = async (): Promise<void> => {
+  if (typeof window === 'undefined') return
+
+  try {
+    if ('serviceWorker' in navigator) {
+      await withTimeout(
+        navigator.serviceWorker.getRegistrations().then((regs) =>
+          Promise.all(
+            regs.map((reg) =>
+              reg.update().catch(() => {
+                // Ignore update check failure when offline
+              })
+            )
+          )
+        ),
+        1200
+      )
+    }
+
+    if ('caches' in window) {
+      await withTimeout(
+        window.caches
+          .keys()
+          .then((keys) =>
+            Promise.all(keys.map((key) => window.caches.delete(key)))
+          ),
+        800
+      )
+    }
+  } catch {
+    // Ignore storage/SW errors in restricted browser contexts
+  }
+
+  window.location.reload()
+}

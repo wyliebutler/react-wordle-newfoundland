@@ -3,11 +3,12 @@ import './App.css'
 import { ClockIcon } from '@heroicons/react/outline'
 import { format } from 'date-fns'
 import { default as GraphemeSplitter } from 'grapheme-splitter'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Div100vh from 'react-div-100vh'
 
 import { AlertContainer } from './components/alerts/AlertContainer'
 import { NlMapBackground } from './components/background/NlMapBackground'
+import { NlWinCelebration } from './components/celebration/NlWinCelebration'
 import {
   DictionaryTab,
   NlDictionaryView,
@@ -22,6 +23,7 @@ import { MigrateStatsModal } from './components/modals/MigrateStatsModal'
 import { SettingsModal } from './components/modals/SettingsModal'
 import { StatsModal } from './components/modals/StatsModal'
 import { Navbar } from './components/navbar/Navbar'
+import { PullToRefresh } from './components/pwa/PullToRefresh'
 import {
   DATE_LOCALE,
   DISCOURAGE_INAPP_BROWSERS,
@@ -123,6 +125,13 @@ function App() {
     getStoredIsHighContrastMode()
   )
   const [isRevealing, setIsRevealing] = useState(false)
+  const [celebrationBurstCount, setCelebrationBurstCount] = useState(0)
+  const [isWinningBounce, setIsWinningBounce] = useState(false)
+  const isFreshWinRef = useRef(false)
+
+  const triggerCelebration = useCallback(() => {
+    setCelebrationBurstCount((count) => count + 1)
+  }, [])
   const [guesses, setGuesses] = useState<string[]>(() => {
     const loaded = loadGameStateFromLocalStorage(isLatestGame)
     if (loaded?.solution !== solution) {
@@ -254,11 +263,34 @@ function App() {
       const winMessage =
         WIN_MESSAGES[Math.floor(Math.random() * WIN_MESSAGES.length)]
       const delayMs = REVEAL_TIME_MS * solution.length
+      const isFreshWin = isFreshWinRef.current
+      let celebrationTimer: number | undefined
+      let bounceTimer: number | undefined
+
+      if (isFreshWin) {
+        isFreshWinRef.current = false
+        celebrationTimer = window.setTimeout(() => {
+          setCelebrationBurstCount((count) => count + 1)
+        }, Math.max(0, delayMs - 150))
+        bounceTimer = window.setTimeout(() => {
+          setIsWinningBounce(true)
+        }, delayMs)
+      }
 
       showSuccessAlert(winMessage, {
         delayMs,
+        durationMs: isFreshWin ? 2800 : undefined,
         onClose: () => setIsStatsModalOpen(true),
       })
+
+      return () => {
+        if (celebrationTimer !== undefined) {
+          window.clearTimeout(celebrationTimer)
+        }
+        if (bounceTimer !== undefined) {
+          window.clearTimeout(bounceTimer)
+        }
+      }
     }
 
     if (isGameLost) {
@@ -335,6 +367,7 @@ function App() {
         if (isLatestGame) {
           setStats(addStatsForCompletedGame(stats, guesses.length))
         }
+        isFreshWinRef.current = true
         return setIsGameWon(true)
       }
 
@@ -370,6 +403,7 @@ function App() {
             }
           }}
         />
+        <PullToRefresh />
         <AlertContainer />
       </div>
     )
@@ -377,6 +411,7 @@ function App() {
 
   return (
     <Div100vh>
+      <PullToRefresh />
       <NlMapBackground />
       <div className="relative flex h-full flex-col">
         <Navbar
@@ -405,6 +440,7 @@ function App() {
               guesses={guesses}
               currentGuess={currentGuess}
               isRevealing={isRevealing}
+              isWinningBounce={isWinningBounce}
               currentRowClassName={currentRowClass}
             />
           </div>
@@ -455,6 +491,7 @@ function App() {
             isHighContrastMode={isHighContrastMode}
             numberOfGuessesMade={guesses.length}
             onOpenDictionary={openDictionary}
+            onReplayCelebration={triggerCelebration}
           />
           <DatePickerModal
             isOpen={isDatePickerModalOpen}
@@ -480,6 +517,7 @@ function App() {
             handleHighContrastMode={handleHighContrastMode}
           />
           <AlertContainer />
+          <NlWinCelebration burstCount={celebrationBurstCount} />
         </div>
       </div>
     </Div100vh>
